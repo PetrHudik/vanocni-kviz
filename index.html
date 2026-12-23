@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Komu patří tento dárek?</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+    padding: 24px; background: #14392b; color: #fffaf0; text-align: center;
+    font-family: system-ui, sans-serif; overflow-x: hidden; }
+  main { width: 100%; max-width: 420px; }
+  .ikona { font-size: 72px; line-height: 1; }
+  h1 { font: 700 28px/1.25 Georgia, serif; margin: 20px 0 28px; text-wrap: balance; }
+  button { display: block; width: 100%; margin: 12px 0; padding: 16px; font: 600 18px system-ui, sans-serif;
+    color: #14392b; background: #fffaf0; border: 0; border-radius: 12px; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #f2c14e; outline-offset: 3px; }
+  button:disabled { background: #a93636; color: #fff; text-decoration: line-through; animation: tres .35s; }
+  #zprava { min-height: 28px; font-size: 18px; }
+  .jmeno { font: 700 52px/1.15 Georgia, serif; color: #f2c14e; margin: 12px 0; overflow-wrap: anywhere; animation: pop .5s; }
+  .vlocka { position: fixed; top: -40px; font-size: 24px; pointer-events: none; animation: pad linear infinite; }
+  @keyframes tres { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  @keyframes pop { from { transform: scale(.3); opacity: 0; } }
+  @keyframes pad { to { transform: translateY(110vh) rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+</head>
+<body>
+<main id="app" aria-live="polite"></main>
+<script src="darky.js"></script>
+<script>
+  const app = document.getElementById("app");
+  const el = (tag, text, cls) => {
+    const e = document.createElement(tag);
+    e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  };
+  const darek = DARKY[Number(new URLSearchParams(location.search).get("d")) - 1];
+
+  if (!darek) {
+    app.append(el("div", "🎄", "ikona"), el("h1", "Naskenuj QR kód na dárku"));
+  } else {
+    const zprava = el("p", "Odpověz správně a zjistíš, komu dárek patří.");
+    zprava.id = "zprava";
+    app.append(el("div", "🎁", "ikona"), el("h1", darek.otazka));
+    darek.moznosti.forEach((text, i) => {
+      const b = el("button", text);
+      b.onclick = () => {
+        if (i + 1 === darek.spravne) return odhal();
+        b.disabled = true;
+        zprava.textContent = "Špatně, zkus to znovu!";
+      };
+      app.append(b);
+    });
+    app.append(zprava);
+  }
+
+  function odhal() {
+    app.replaceChildren(el("div", "🎉", "ikona"), el("h1", "Správně! Tento dárek patří:"), el("p", darek.komu, "jmeno"));
+    for (let i = 0; i < 25; i++) {
+      const v = el("span", "❄️", "vlocka");
+      v.style.left = Math.random() * 100 + "vw";
+      v.style.animationDuration = 4 + Math.random() * 5 + "s";
+      v.style.animationDelay = -Math.random() * 5 + "s";
+      document.body.append(v);
+    }
+  }
+</script>
+</body>
+</html>
