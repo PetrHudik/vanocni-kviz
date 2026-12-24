@@ -99,4 +99,67 @@ const DARKY = [
     spravne: 2,
     komu: "Máma",
   },
+  // Dárek č. 15
+  {
+    otazka: "Kolik let je dohromady Samčovi a Amélce?",
+    moznosti: ["22", "18", "20", "100"],
+    spravne: 3,
+    komu: "Dcera",
+  },
+  // Dárek č. 16
+  {
+    otazka: "Kolik nohou má dohromady celá rodina Hradeckých (bez zvířat)?",
+    moznosti: ["12", "24", "13", "48"],
+    spravne: 1,
+    komu: "Máma",
+  },
+  // Dárek č. 17
+  {
+    otazka: "Co znamená zkratka P&P?",
+    moznosti: ["Panda a pes", "Plameňák a ptakopysk", "Pravítko a papír", "Písmo a pravda"],
+    spravne: 4,
+    komu: "Syn",
+  },
+  // Dárek č. 18
+  {
+    otazka: "Jak se jmenuje křestním jménem pan Nepejchal?",
+    moznosti: ["Ron", "Jakub", "Samvěd", "Albert"],
+    spravne: 2,
+    komu: "Dcera",
+  },
+  // Dárek č. 19
+  {
+    otazka: "Jaké je rodné jméno Molly?",
+    moznosti: ["Daenorra ze Západních Úval", "Dáreček ze Sulovic", "Daenorra Loose Rapa Noi", "Vaiana z Motunui"],
+    spravne: 3,
+    komu: "Táta",
+  },
+  // Dárek č. 20
+  {
+    otazka: "Jaké zvíře leze návštěvníkům nad hlavami v Zoo Jihlava?",
+    moznosti: ["Lenochod", "Ovce", "Opice", "Varan"],
+    spravne: 1,
+    komu: "Máma",
+  },
+  // Dárek č. 21
+  {
+    otazka: "Kterou z těchto památek jsme nenavštívili?",
+    moznosti: ["Středověký důl", "Větřkovická přehrada", "Lom Velká Amerika", "Zoo Dvůr Králové"],
+    spravne: 4,
+    komu: "Syn",
+  },
+  // Dárek č. 22
+  {
+    otazka: "Jaké zvíře jsme si chtěli odvézt jako suvenýr z dovolené v Beskydech?",
+    moznosti: ["Dřevěný medvěd", "Velký nafukovací čáp", "Gumová kačenka", "Vycpaný bobr"],
+    spravne: 2,
+    komu: "Dcera",
+  },
+  // Dárek č. 23
+  {
+    otazka: "Jak se jmenuje vojenská pevnost, kterou jste navštívili s babičkou a dědou?",
+    moznosti: ["Pevnost Boyard", "Helmův žleb", "Stachelberg", "Strašakbert"],
+    spravne: 3,
+    komu: "Táta",
+  },
 ];
